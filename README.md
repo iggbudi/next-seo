@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## AI SEO Analyzer (Next.js + OpenAI)
 
-## Getting Started
+This app mereplikasi kemampuan `seo-analyzer.jsx` tetapi dibangun dengan Next.js (App Router) sehingga siap di-deploy ke Vercel. Backend serverless men-scrape halaman target secara langsung lalu meminta OpenAI untuk menyusun penilaian SEO komprehensif sebelum menampilkannya dengan UI yang sama kaya fitur.
 
-First, run the development server:
+### Fitur Utama
+- ✅ Scraper server-side: ambil title, meta description, struktur heading, jumlah kata, gambar, serta link internal/eksternal menggunakan Cheerio.
+- ✅ Analisis AI: prompt khusus melalui OpenAI (default `gpt-4o-mini`) menghasilkan skor menyeluruh, metrik SEO, strengths/issues, dan rekomendasi prioritas.
+- ✅ UI responsif berbasis Tailwind dengan ikon Lucide, identik dengan versi React sebelumnya namun sepenuhnya Next.js.
+- ✅ Siap deploy di Vercel (hanya perlu mengatur API key).
 
+## Persiapan Lingkungan
+1. Copy `.env.example` menjadi `.env.local` lalu isi:
+   ```bash
+   OPENAI_API_KEY=sk-xxxx
+   # OPENAI_MODEL=gpt-4o-mini (opsional, default sudah di-set)
+   ```
+2. Install dependency:
+   ```bash
+   npm install
+   ```
+
+## Menjalankan Secara Lokal
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Lalu buka [http://localhost:3000](http://localhost:3000).
+
+## Build & Preview
+```bash
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy ke Vercel
+1. Push folder `next-seo` ke repository Git.
+2. Buat project baru di [Vercel](https://vercel.com) dan pilih repo tersebut.
+3. Tambahkan `OPENAI_API_KEY` (dan `OPENAI_MODEL` jika perlu) pada Project Settings → Environment Variables.
+4. Deploy – tidak perlu konfigurasi tambahan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Catatan: API akan melakukan HTTP request langsung ke URL yang dianalisis. Pastikan target dapat diakses dari jaringan Vercel (tidak diblokir/firewalled).
